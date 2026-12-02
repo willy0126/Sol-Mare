@@ -12,6 +12,17 @@ SOL MARE는 프론트엔드 개발자 포트폴리오를 위해 기획한 가상
 - 웹 앱은 Vercel에 배포하고, 객실과 예약 데이터는 Supabase PostgreSQL에 저장한다.
 - 구현 순서와 배포 환경 구성은 [프로젝트 로드맵](docs/ROADMAP.md)에서 확인한다.
 
+## 로컬 개발
+
+Node.js 24와 pnpm 11을 사용한다.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+개발 서버의 기본 주소는 `http://localhost:3000`이다. `pnpm lint`, `pnpm typecheck`, `pnpm build`로 변경을 검증한다.
+
 ## 프로젝트 문서
 
 - [작업 규칙](AGENTS.md)
