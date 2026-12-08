@@ -1,7 +1,52 @@
-.page {
-  min-height: 100svh;
-  display: grid;
-  place-content: center;
-  padding-inline: 1rem;
-  text-align: center;
+.header { position: fixed; z-index: 10; inset: 0 0 auto; height: 112px; display: flex; align-items: center; justify-content: space-between; padding: 0 5.5%; color: white; background: rgba(23,26,26,.34); transition: height .25s, background .25s; }
+.scrolled { height: 60px; background: #171a1a; }
+.logo { position: absolute; left: 50%; transform: translateX(-50%); font-size: 22px; letter-spacing: .06em; white-space: nowrap; }
+.menuButton { border: 0; background: none; color: inherit; padding: 12px 0; }
+.headerBooking { padding: 12px 0; }
+.menu { position: fixed; z-index: 9; inset: 0 auto 0 0; width: min(420px, 85vw); padding: 150px 5.5% 40px; display: flex; flex-direction: column; gap: 30px; background: #171a1a; color: white; }
+.hero { position: relative; height: 100svh; min-height: 580px; }
+.heroImage { position: absolute; inset: 0; background: url('/images/hero-sunset.png') center / cover no-repeat; }
+.scrollArrow { position: absolute; right: 5.5%; bottom: 40px; color: white; font-size: 28px; text-shadow: 0 1px 5px #333; }
+.introduction { padding: 120px 24px 150px; text-align: center; }
+.introduction h1 { font-size: clamp(24px, 2.5vw, 36px); font-weight: 400; margin: 0 0 42px; }
+.introduction p { max-width: 920px; margin: auto; font-size: 18px; line-height: 1.9; word-break: keep-all; }
+.experiences { max-width: 1440px; margin: auto; padding: 80px 5.5% 110px; }
+.experiences h2 { margin: 0 0 20px; font-size: 30px; font-weight: 400; }
+.experiences > p { margin: 0; }
+.options { display: flex; gap: clamp(22px, 6vw, 90px); margin: 70px 0 35px; overflow-x: auto; }
+.options button { flex: none; padding: 8px 0; border: 0; border-bottom: 1px solid transparent; background: none; color: #6a6a6a; }
+.options button[aria-pressed='true'] { color: #222; border-color: #222; }
+.feature { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; align-items: center; }
+.placeholder { min-height: 480px; background: #e4e4e4; }
+.featureCopy h3 { font-size: 30px; font-weight: 400; }
+.featureCopy p { line-height: 1.8; word-break: keep-all; }
+.booking { margin: 0 5.5% 100px; padding: 70px 5%; background: #eee; }
+.booking h2 { font-weight: 400; }
+.footer { padding: 60px 5.5% 100px; background: #171a1a; color: #fff; }
+.footer a { font-size: 22px; letter-spacing: .06em; }
+.footer p { color: #ccc; }
+.mobileBooking { display: none; }
+@media (max-width: 767px) {
+ .header, .scrolled { height: 56px; padding: 0 24px; background: rgba(23,26,26,.72); }
+ .scrolled { background: #171a1a; }
+ .logo { position: static; transform: none; font-size: 17px; }
+ .headerBooking { display: none; }
+ .menu { padding: 90px 24px 30px; }
+ .hero { min-height: 0; }
+ .heroImage { background-position: 82% center; }
+ .scrollArrow { right: 24px; bottom: 32px; }
+ .introduction { padding: 75px 24px 110px; }
+ .introduction h1 { line-height: 1.4; margin-bottom: 32px; }
+ .introduction h1 span { display: block; }
+ .introduction p { font-size: 16px; line-height: 1.8; }
+ .experiences { padding: 60px 24px 90px; }
+ .experiences h2 { font-size: 25px; }
+ .options { gap: 28px; margin: 45px 0 25px; }
+ .feature { display: block; }
+ .placeholder { min-height: 390px; }
+ .featureCopy { padding-top: 24px; }
+ .featureCopy h3 { font-size: 25px; }
+ .booking { margin: 0 24px 80px; padding: 36px 24px; }
+ .mobileBooking { display: block; position: fixed; z-index: 8; bottom: 0; left: 0; right: 0; padding: 16px 24px max(16px, env(safe-area-inset-bottom)); text-align: center; background: #171a1a; color: white; transform: translateY(110%); transition: transform .25s; }
+ .mobileBooking.visible { transform: translateY(0); }
 }
