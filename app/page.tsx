@@ -49,6 +49,7 @@ const dayMoments = [
 export default function HomePage() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [bookingNoticeOpen, setBookingNoticeOpen] = useState(false);
   const [selected, setSelected] = useState(0);
   const experience = highlights[selected];
   const [heroIndex, setHeroIndex] = useState(0);
@@ -154,6 +155,7 @@ export default function HomePage() {
             <text className={styles.logoSubtitle} x="160" y="57" textAnchor="middle" fontSize="10" letterSpacing="2.2">PRIVATE RETREAT</text>
           </svg>
         </a>
+        <button type="button" className={styles.headerBooking} lang="en" inert={menuOpen} onClick={() => setBookingNoticeOpen(true)}>Book</button>
       </header>
       <nav id="site-menu" className={`${styles.menu} ${menuOpen ? styles.menuOpen : ''}`} aria-label="사이트 메뉴" inert={!menuOpen}>
         <a href="#introduction" onClick={() => setMenuOpen(false)}>리트리트</a>
@@ -301,6 +303,13 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+      <button type="button" className={`${styles.mobileBooking} ${scrolled ? styles.visible : ''}`} lang="en" tabIndex={scrolled ? 0 : -1} aria-hidden={!scrolled} inert={menuOpen} onClick={() => setBookingNoticeOpen(true)}>Book</button>
+      {bookingNoticeOpen && (
+        <div className={styles.bookingNotice} role="status">
+          <p>예약 서비스는 준비 중입니다.</p>
+          <button type="button" onClick={() => setBookingNoticeOpen(false)} aria-label="예약 안내 닫기">닫기</button>
+        </div>
+      )}
     </>
   );
 }
