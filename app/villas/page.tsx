@@ -7,44 +7,34 @@ import styles from './villas.module.scss';
 
 
 const villas = [
-  { id: 'essential', name: 'Essential', feature: 'Garden Terrace Villa', x: 60, y: 19, align: 'left' },
-  { id: 'suite', name: 'Suite', feature: 'Private Pool Villa', x: 88, y: 75, align: 'right' },
-  { id: 'signature', name: 'Signature', feature: 'Panoramic Ocean View Villa', x: 36, y: 21, align: 'left' },
+  { id: 'essential', image: '/images/villa-essential-v2.webp', imageAlt: '올리브 정원 속 작은 Essential 빌라와 테라스 시안', name: 'Essential', feature: 'Garden Terrace Villa', x: 60, y: 19, description: '정원과 테라스에서 여유로운 시간을 보내는 빌라입니다.' },
+  { id: 'suite', image: '/images/villa-suite-v2.webp', imageAlt: '전용 수영장과 테라스가 보이는 Suite 빌라 사선 시안', name: 'Suite', feature: 'Private Pool Villa', x: 88, y: 75, description: '전용 수영장과 함께 프라이빗한 휴식을 즐기는 빌라입니다.' },
+  { id: 'signature', image: '/images/villa-signature-v3.webp', imageAlt: '바다에서 해안가의 넓은 Signature 빌라를 바라보는 시안', name: 'Signature', feature: 'Panoramic Ocean View Villa', x: 36, y: 21, description: '파노라마 오션뷰와 함께 특별한 풍경을 만나는 빌라입니다.' },
 ] as const;
 
 export default function VillasPage() {
   const [hovered, setHovered] = useState<(typeof villas)[number]['id'] | null>(null);
   const [selected, setSelected] = useState<(typeof villas)[number]['id'] | null>(null);
   const [dismissedFocus, setDismissedFocus] = useState<(typeof villas)[number]['id'] | null>(null);
-  const mapRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const activeVilla = villas.find((villa) => villa.id === selected);
 
   useEffect(() => {
-    if (!selected) return;
-    const closeOnOutsideClick = (event: PointerEvent) => {
-      const target = event.target;
-      if (target instanceof Element && mapRef.current?.contains(target) && target.closest('[data-villa-point]')) return;
-      setSelected(null);
-    };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setDismissedFocus(selected);
-        setSelected(null);
-      }
-    };
-    document.addEventListener('pointerdown', closeOnOutsideClick);
-    document.addEventListener('keydown', closeOnEscape);
-    return () => {
-      document.removeEventListener('pointerdown', closeOnOutsideClick);
-      document.removeEventListener('keydown', closeOnEscape);
-    };
+    const dialog = dialogRef.current;
+    if (selected && dialog && !dialog.open) dialog.showModal();
   }, [selected]);
+
+  const closeDialog = () => {
+    if (selected) setDismissedFocus(selected);
+    setSelected(null);
+  };
 
   return (
     <SiteChrome lightHeader>
       <main id="top" className={styles.page}>
         <section className={styles.explore} aria-labelledby="villas-title">
           <div className={styles.mapScroll} tabIndex={0} aria-label="빌라 항공 사진, 좌우로 스크롤 가능">
-            <div ref={mapRef} className={styles.map}>
+            <div className={styles.map}>
               <Image className={styles.mutedImage} src="/images/villas-aerial.webp" alt="바다와 나무로 둘러싸인 독립형 빌라와 공용 수영장의 항공 사진" fill sizes="(max-width: 800px) 950px, 100vw" priority />
               <svg className={styles.colorHighlights} viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <defs>
@@ -71,19 +61,30 @@ export default function VillasPage() {
               </div>
               {villas.map((villa) => (
                 <div key={villa.id} data-villa-point className={styles.point} style={{ left: `${villa.x}%`, top: `${villa.y}%` }}>
-                  <button type="button" className={`${styles.marker} ${dismissedFocus === villa.id ? styles.dismissedFocus : ''}`} onKeyDown={(event) => { if (event.key !== 'Escape') setDismissedFocus(null); }} onMouseEnter={() => setHovered(villa.id)} onMouseLeave={() => setHovered(null)} onFocus={() => setHovered(villa.id)} onBlur={() => { setHovered(null); setDismissedFocus(null); }} onClick={() => setSelected(selected === villa.id ? null : villa.id)} aria-label={`${villa.name} 빌라 ${selected === villa.id ? '닫기' : '살펴보기'}`} aria-expanded={selected === villa.id} aria-controls={`villa-${villa.id}`}>
+                  <button type="button" className={`${styles.marker} ${dismissedFocus === villa.id ? styles.dismissedFocus : ''}`} onKeyDown={(event) => { if (event.key !== 'Escape') setDismissedFocus(null); }} onMouseEnter={() => setHovered(villa.id)} onMouseLeave={() => setHovered(null)} onFocus={() => setHovered(villa.id)} onBlur={() => { setHovered(null); setDismissedFocus(null); }} onClick={() => setSelected(selected === villa.id ? null : villa.id)} aria-label={`${villa.name} 빌라 ${selected === villa.id ? '닫기' : '살펴보기'}`} aria-haspopup="dialog" aria-controls="villa-dialog">
                     <span className={styles.touchMarker} aria-hidden="true">{selected === villa.id ? '−' : '+'}</span>
                     <span className={styles.hoverLabel} aria-hidden="true"><span>{villa.name}</span><span>{villa.feature}</span></span>
                   </button>
-                  <div id={`villa-${villa.id}`} className={`${styles.popup} ${villa.align === 'right' ? styles.popupRight : ''}`} hidden={selected !== villa.id} lang="en">
-                    <strong>{villa.name}</strong>
-                    <span>{villa.feature}</span>
-                  </div>
+
                 </div>
               ))}
             </div>
           </div>
         </section>
+        <dialog ref={dialogRef} id="villa-dialog" className={styles.villaDialog} aria-labelledby="villa-dialog-title" onClose={closeDialog} onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+          {activeVilla && <article className={`${styles.dialogContent} ${activeVilla.id === 'signature' ? styles.signatureDialog : ''}`}>
+            <button type="button" className={styles.dialogClose} onClick={() => dialogRef.current?.close()} aria-label="빌라 소개 닫기">×</button>
+            <div className={styles.dialogImage}>
+              <Image src={activeVilla.image} alt={activeVilla.imageAlt} fill sizes="(max-width: 767px) 100vw, 55vw" />
+            </div>
+            <div className={styles.dialogCopy}>
+              <p className={styles.dialogFeature} lang="en">{activeVilla.feature}</p>
+              <h2 id="villa-dialog-title" lang="en">{activeVilla.name}</h2>
+              <p className={styles.dialogDescription}>{activeVilla.description}</p>
+              <p className={styles.dialogNote}>빌라의 상세 구성은 준비 중입니다.</p>
+            </div>
+          </article>}
+        </dialog>
       </main>
     </SiteChrome>
   );
