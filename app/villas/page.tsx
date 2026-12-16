@@ -7,9 +7,9 @@ import styles from './villas.module.scss';
 
 
 const villas = [
-  { id: 'essential', image: '/images/villa-essential-v2.webp', imageAlt: '올리브 정원 속 작은 Essential 빌라와 테라스 시안', name: 'Essential', feature: 'Garden Terrace Villa', x: 60, y: 19, description: '정원과 테라스에서 여유로운 시간을 보내는 빌라입니다.' },
-  { id: 'suite', image: '/images/villa-suite-v2.webp', imageAlt: '전용 수영장과 테라스가 보이는 Suite 빌라 사선 시안', name: 'Suite', feature: 'Private Pool Villa', x: 88, y: 75, description: '전용 수영장과 함께 프라이빗한 휴식을 즐기는 빌라입니다.' },
-  { id: 'signature', image: '/images/villa-signature-v3.webp', imageAlt: '바다에서 해안가의 넓은 Signature 빌라를 바라보는 시안', name: 'Signature', feature: 'Panoramic Ocean View Villa', x: 36, y: 21, description: '파노라마 오션뷰와 함께 특별한 풍경을 만나는 빌라입니다.' },
+  { id: 'essential', image: '/images/villa-essential-v2.webp', imageAlt: '올리브 정원 속 작은 Essential 빌라와 테라스 시안', name: 'Essential', feature: 'Garden Terrace Villa', x: 60, y: 19, description: '정원 속에서 가볍게 누리는 여유로운 휴식', highlights: ['가든 테라스', '아늑한 공간', '공용 수영장'] },
+  { id: 'suite', image: '/images/villa-suite-v2.webp', imageAlt: '전용 수영장과 테라스가 보이는 Suite 빌라 사선 시안', name: 'Suite', feature: 'Private Pool Villa', x: 88, y: 75, description: '온전히 나만의 속도로 쉬어가는 시간', highlights: ['전용 수영장', '프라이빗 테라스', '정원 전망'] },
+  { id: 'signature', image: '/images/villa-signature-v3.webp', imageAlt: '바다에서 해안가의 넓은 Signature 빌라를 바라보는 시안', name: 'Signature', feature: 'Panoramic Ocean View Villa', x: 36, y: 21, description: '수평선과 함께 머무는 특별한 순간', highlights: ['파노라마 오션뷰', '해안가 위치', '넓은 테라스'] },
 ] as const;
 
 export default function VillasPage() {
@@ -55,9 +55,9 @@ export default function VillasPage() {
               </svg>
               <div className={styles.intro}>
           <h1 id="villas-title" lang="en">The Villas</h1>
-          <p>바다와 자연 사이, SOL MARE의 빌라를 둘러보세요.</p>
-          <p className={styles.instruction}>사진 속 빌라를 선택해 자세히 살펴보세요.</p>
-                <p className={styles.mobileHint}>사진을 좌우로 움직여 둘러보세요.</p>
+          <p>바다와 자연 사이, SOL MARE의 빌라를 둘러보세요</p>
+          <p className={styles.instruction}>사진 속 빌라를 선택해 자세히 살펴보세요</p>
+                <p className={styles.mobileHint}>사진을 좌우로 움직여 둘러보세요</p>
               </div>
               {villas.map((villa) => (
                 <div key={villa.id} data-villa-point className={styles.point} style={{ left: `${villa.x}%`, top: `${villa.y}%` }}>
@@ -73,7 +73,7 @@ export default function VillasPage() {
         </section>
         <dialog ref={dialogRef} id="villa-dialog" className={styles.villaDialog} aria-labelledby="villa-dialog-title" onClose={closeDialog} onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
           {activeVilla && <article className={`${styles.dialogContent} ${activeVilla.id === 'signature' ? styles.signatureDialog : ''}`}>
-            <button type="button" className={styles.dialogClose} onClick={() => dialogRef.current?.close()} aria-label="빌라 소개 닫기">×</button>
+            <button type="button" className={styles.dialogClose} onClick={() => dialogRef.current?.close()} aria-label="빌라 소개 닫기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path className={styles.closeOutline} d="M6 6l12 12M18 6L6 18" /><path className={styles.closeStroke} d="M6 6l12 12M18 6L6 18" /></svg></button>
             <div className={styles.dialogImage}>
               <Image src={activeVilla.image} alt={activeVilla.imageAlt} fill sizes="(max-width: 767px) 100vw, 55vw" />
             </div>
@@ -81,7 +81,7 @@ export default function VillasPage() {
               <p className={styles.dialogFeature} lang="en">{activeVilla.feature}</p>
               <h2 id="villa-dialog-title" lang="en">{activeVilla.name}</h2>
               <p className={styles.dialogDescription}>{activeVilla.description}</p>
-              <p className={styles.dialogNote}>빌라의 상세 구성은 준비 중입니다.</p>
+              <ul className={styles.dialogHighlights} aria-label="빌라의 주요 특징">{activeVilla.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
             </div>
           </article>}
         </dialog>
