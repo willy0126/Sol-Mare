@@ -216,3 +216,7 @@
  .footerBottom { margin-top: 65px; }
  .footerMeta { flex-wrap: wrap; }
 }
+
+.villasLink { display: inline-block; margin-top: 26px; padding: 10px 0; border-bottom: 1px solid currentColor; }
+.villasLink span { margin-left: 16px; }
+.villasLink:hover { opacity: .75; }
