@@ -26,7 +26,9 @@ export default function SiteChrome({
   useEffect(() => {
     if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
+    const previousScrollbarGutter = document.documentElement.style.scrollbarGutter;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.scrollbarGutter = 'auto';
     const close = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       setMenuOpen(false);
@@ -35,6 +37,7 @@ export default function SiteChrome({
     window.addEventListener('keydown', close);
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.documentElement.style.scrollbarGutter = previousScrollbarGutter;
       window.removeEventListener('keydown', close);
     };
   }, [menuOpen]);
@@ -110,12 +113,39 @@ export default function SiteChrome({
         aria-label="사이트 메뉴"
         inert={!menuOpen}
       >
-        <Link href="/#introduction" onClick={() => setMenuOpen(false)}>
-          리트리트
-        </Link>
-        <Link href="/#experiences" onClick={() => setMenuOpen(false)}>
-          리조트의 경험
-        </Link>
+        <div className={styles.menuContent}>
+          <div className={styles.menuGroup} lang="en">
+            <Link className={styles.menuHeading} href="/villas" onClick={() => setMenuOpen(false)}>
+              Villas
+            </Link>
+          </div>
+          <div className={styles.menuGroup} lang="en">
+            <Link
+              className={styles.menuHeading}
+              href="/#introduction"
+              onClick={() => setMenuOpen(false)}
+            >
+              Retreats
+            </Link>
+            <ul className={styles.menuItems}>
+              <li>Infinity Pool</li>
+              <li>Sauna</li>
+              <li>Gym</li>
+              <li>Massage</li>
+            </ul>
+          </div>
+          <div className={styles.menuGroup} lang="en">
+            <Link className={styles.menuHeading} href="/#experiences" onClick={() => setMenuOpen(false)}>
+              Experiences
+            </Link>
+            <ul className={styles.menuItems}>
+              <li>Cuisine</li>
+              <li>Summer</li>
+              <li>Winter</li>
+              <li>Photos</li>
+            </ul>
+          </div>
+        </div>
       </nav>
       <div inert={menuOpen}>{children}</div>
       <footer className={styles.footer} inert={menuOpen}>

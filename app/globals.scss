@@ -7,6 +7,29 @@ html {
   scrollbar-gutter: stable;
 }
 
+html::-webkit-scrollbar {
+  width: 0.667em;
+  height: 0.667em;
+}
+
+html::-webkit-scrollbar-track {
+  background-color: rgba(66, 66, 66, 0.3);
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: rgb(66, 66, 66);
+}
+
+html::-webkit-scrollbar-button {
+  display: none;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: rgb(66, 66, 66) rgba(66, 66, 66, 0.3);
+  }
+}
+
 body {
   margin: 0;
   color: #242424;
