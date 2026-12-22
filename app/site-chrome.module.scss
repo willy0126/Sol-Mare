@@ -17,7 +17,6 @@
   padding: 0 5.5%;
   color: white;
   background: transparent;
-  font-family: Arial, 'Malgun Gothic', sans-serif;
   transition:
     height 500ms,
     background 500ms;
@@ -65,7 +64,6 @@
 
 .logoSubtitle {
   fill: #6b6254;
-  font-family: Arial, sans-serif;
   transition: fill 500ms;
 }
 
@@ -170,10 +168,11 @@
   z-index: 9;
   inset: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 200px));
+  justify-content: center;
   align-content: start;
-  gap: clamp(24px, 5vw, 80px);
-  padding: clamp(150px, 29vh, 270px) 5.5% 48px;
+  gap: clamp(32px, 4vw, 64px);
+  padding: clamp(150px, 27vh, 240px) 24px 64px;
   overflow-y: auto;
   overscroll-behavior: contain;
   background:
@@ -195,22 +194,38 @@
   transition-delay: 0s;
 }
 
+.menuContent {
+  display: contents;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu {
     --menu-transition: 0ms;
   }
 }
 
-.menu a {
-  border-block-start: 1px solid rgba(246, 239, 227, 0.35);
-  padding-block: 18px;
-  font-size: clamp(24px, 3vw, 42px);
-  word-break: keep-all;
+.menuGroup {
+  min-width: 0;
+  width: max-content;
+  justify-self: center;
+  text-align: center;
 }
 
-.menu a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
+.menuHeading {
+  display: inline-block;
+  font-family: Marcellus, Georgia, serif;
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.25;
+}
+
+.menuItems {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.4;
 }
 
 .footer {
@@ -281,12 +296,14 @@
   transform: translateY(-3px);
 }
 
-.sourceLink {
+.sourceLink,
+.menuHeading {
   position: relative;
   text-decoration: none;
 }
 
-.sourceLink::after {
+.sourceLink::after,
+.menuHeading::after {
   position: absolute;
   right: 0;
   bottom: -3px;
@@ -300,13 +317,16 @@
 }
 
 .sourceLink:hover::after,
-.sourceLink:focus-visible::after {
+.sourceLink:focus-visible::after,
+.menuHeading:hover::after,
+.menuHeading:focus-visible::after {
   transform: scaleX(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .githubLink svg,
-  .sourceLink::after {
+  .sourceLink::after,
+  .menuHeading::after {
     transition: none;
   }
   .githubLink:hover svg,
@@ -391,10 +411,35 @@
   }
 
   .menu {
-    grid-template-columns: 1fr;
-    gap: 0;
-    padding: 90px 24px 30px;
+    display: block;
+    padding: 0;
+    overflow: hidden;
     background-position: 57% center;
+  }
+
+  .menuContent {
+    position: absolute;
+    inset: 56px 0 0;
+    display: grid;
+    align-content: start;
+    gap: 24px;
+    padding: 44px 24px 48px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .menuGroup {
+    justify-self: start;
+  }
+
+  .menuHeading {
+    font-size: 30px;
+  }
+
+  .menuItems {
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 16px;
   }
 
   .footer {
