@@ -1,0 +1,224 @@
+.day {
+  color: #fff;
+}
+
+.dayHeading {
+  position: absolute;
+  top: 95px;
+  left: 50%;
+  width: 100%;
+  max-width: 1440px;
+  padding: 0 5.5%;
+  transform: translateX(-50%);
+  color: #fff;
+  text-align: right;
+}
+
+.day h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 400;
+  text-shadow:
+    0 1px 8px rgba(15, 25, 23, 0.8),
+    0 2px 3px rgba(15, 25, 23, 0.55);
+}
+
+.dayStage {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  align-items: end;
+  isolation: isolate;
+}
+
+.dayStage::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  background:
+    linear-gradient(90deg, rgba(15, 25, 23, 0.78), rgba(15, 25, 23, 0.18) 72%),
+    linear-gradient(0deg, rgba(15, 25, 23, 0.64), transparent 65%);
+  pointer-events: none;
+}
+
+.dayInner {
+  width: 100%;
+  max-width: 1440px;
+  margin: auto;
+  padding: 80px 5.5%;
+}
+
+.dayLayout {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr);
+  gap: clamp(40px, 6vw, 90px);
+  align-items: end;
+}
+
+.dayContent {
+  justify-self: end;
+  width: fit-content;
+  max-width: min(100%, 460px);
+  text-align: right;
+}
+
+.dayTimes {
+  --day-gap: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--day-gap);
+  align-items: stretch;
+  align-self: end;
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.dayTimes button {
+  position: relative;
+  padding: 15px 20px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  opacity: 0.8;
+  transition: opacity 400ms ease;
+}
+
+.dayTimes button[aria-pressed='true'] {
+  opacity: 1;
+  font-weight: 700;
+}
+
+.dayIndicator {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: calc((100% - 3 * var(--day-gap)) / 4);
+  background: #fff;
+  transform: translateY(calc(var(--day-index) * (100% + var(--day-gap))));
+  transition: transform 500ms ease-in-out;
+  pointer-events: none;
+}
+
+.daySwipeHint {
+  display: none;
+}
+
+.dayVisual {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: #283c38;
+}
+
+.dayImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 600ms ease-out;
+}
+
+.dayImageActive {
+  opacity: 1;
+}
+
+.dayDetails {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.dayDetails h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.dayDetails p {
+  margin: 24px 0 0;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+@media (max-width: 767px) {
+  .dayHeading {
+    top: 80px;
+    padding: 0 24px;
+  }
+
+  .day h2 {
+    font-size: 25px;
+  }
+
+  .dayStage {
+    min-height: 680px;
+  }
+
+  .dayStage::after {
+    background: linear-gradient(0deg, rgba(15, 25, 23, 0.88), rgba(15, 25, 23, 0.08) 85%);
+  }
+
+  .dayInner {
+    padding: 60px 24px;
+  }
+
+  .dayLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .dayTimes {
+    --day-gap: 20px;
+    order: 2;
+    align-self: stretch;
+    flex-direction: row;
+    overflow-x: auto;
+    border-left: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+    scrollbar-width: none;
+  }
+
+  .dayTimes::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dayTimes button {
+    flex: 0 0 auto;
+    padding: 12px 2px;
+    font-size: 14px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .dayTimes button[aria-pressed='true'] {
+    box-shadow: inset 0 -2px #fff;
+  }
+
+  .dayIndicator {
+    display: none;
+  }
+
+  .daySwipeHint {
+    display: block;
+    order: 3;
+    align-self: end;
+    margin-top: -14px;
+    color: #fff;
+    font-size: 12px;
+  }
+
+  .daySwipeHint span {
+    margin-left: 4px;
+  }
+
+  .dayContent {
+    order: 1;
+    align-self: end;
+    max-width: min(100%, 320px);
+  }
+}
