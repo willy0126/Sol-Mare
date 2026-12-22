@@ -8,31 +8,55 @@ export default function Introduction() {
 
   useEffect(() => {
     const introduction = introductionRef.current;
-    if (!introduction || !('IntersectionObserver' in window)) return;
+    if (!introduction || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
 
-    const bounds = introduction.getBoundingClientRect();
-    const threshold =
-      bounds.height * 0.7 <= window.innerHeight ? 0.7 : (window.innerHeight * 0.7) / bounds.height;
+    let observer: IntersectionObserver | undefined;
+    let currentThreshold: number | undefined;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio < threshold) return;
-        introduction.dataset.reveal = 'visible';
-        observer.disconnect();
-      },
-      { threshold },
-    );
-
-    const visibleHeight = Math.max(
-      0,
-      Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0),
-    );
-    if (visibleHeight < bounds.height * threshold) {
-      introduction.dataset.reveal = 'pending';
+    function stopObserving() {
+      observer?.disconnect();
+      observer = undefined;
+      resizeObserver.disconnect();
+      window.removeEventListener('resize', updateThreshold);
     }
-    observer.observe(introduction);
 
-    return () => observer.disconnect();
+    const reveal = () => {
+      introduction.dataset.reveal = 'visible';
+      stopObserving();
+    };
+
+    const updateThreshold = () => {
+      if (introduction.dataset.reveal === 'visible') return;
+
+      const { top, bottom, height } = introduction.getBoundingClientRect();
+      if (!height || !window.innerHeight) return;
+
+      const requiredHeight = Math.min(height, window.innerHeight) * 0.7;
+      const visibleHeight = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+      if (visibleHeight >= requiredHeight) return reveal();
+
+      const threshold = requiredHeight / height;
+      if (threshold === currentThreshold) return;
+      currentThreshold = threshold;
+      introduction.dataset.reveal = 'pending';
+      observer?.disconnect();
+      observer = new IntersectionObserver(
+        (entries, source) => {
+          if (source !== observer) return;
+          // Use the browser's rounded threshold at the exact crossing.
+          if (entries.some((entry) => entry.intersectionRatio >= source.thresholds[0])) reveal();
+        },
+        { threshold },
+      );
+      observer.observe(introduction);
+    };
+
+    const resizeObserver = new ResizeObserver(updateThreshold);
+    window.addEventListener('resize', updateThreshold);
+    resizeObserver.observe(introduction, { box: 'border-box' });
+    updateThreshold();
+
+    return stopObserving;
   }, []);
 
   return (
