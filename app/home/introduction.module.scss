@@ -1,0 +1,70 @@
+.introduction {
+  padding: 120px 24px 150px;
+  text-align: center;
+}
+
+.introduction h1 {
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 400;
+  margin: 0 0 42px;
+}
+
+.introduction p {
+  max-width: 920px;
+  margin: auto;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.introduction p + .introductionClosing {
+  margin-block-start: 3lh;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .introduction[data-reveal='pending'] > :is(h1, p) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .introduction[data-reveal='visible'] > :is(h1, p) {
+    transition:
+      opacity 600ms ease-out,
+      transform 600ms ease-out;
+  }
+
+  .introduction[data-reveal='visible'] > p {
+    transition-delay: 750ms;
+  }
+
+  .introduction[data-reveal='visible'] > .introductionClosing {
+    transition-duration: 1000ms;
+    transition-delay: 1500ms;
+  }
+}
+
+.nameEmphasis {
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .introduction {
+    padding: 75px 24px 110px;
+  }
+
+  .introduction h1 {
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+
+  .introduction h1 span {
+    display: block;
+  }
+
+  .introduction p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+}

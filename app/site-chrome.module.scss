@@ -1,0 +1,424 @@
+@font-face {
+  font-family: Marcellus;
+  src: url('/fonts/marcellus/Marcellus-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.header {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5.5%;
+  color: white;
+  background: transparent;
+  font-family: Arial, 'Malgun Gothic', sans-serif;
+  transition:
+    height 500ms,
+    background 500ms;
+}
+
+.scrolled {
+  height: 60px;
+  background: #fffff7;
+  color: #202b29;
+}
+
+.header:not(.scrolled) > .logo {
+  filter: drop-shadow(0 2px 4px rgba(20, 28, 27, 0.55));
+}
+
+.wordmark {
+  color: #f6efe3;
+  font-family: Marcellus, Georgia, serif;
+  font-size: 22px;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 360px;
+  color: #fff9eb;
+  transition:
+    width 500ms,
+    color 500ms;
+}
+
+.logoMark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.logoName {
+  fill: currentColor;
+  font-family: Marcellus, Georgia, serif;
+}
+
+.logoSubtitle {
+  fill: #6b6254;
+  font-family: Arial, sans-serif;
+  transition: fill 500ms;
+}
+
+.scrolled .logoSubtitle {
+  fill: currentColor;
+}
+
+.scrolled .logo {
+  width: 250px;
+}
+
+.menuButton {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f6efe3;
+}
+
+.scrolled :is(.logo, .menuButton) {
+  color: inherit;
+}
+
+.header:not(.scrolled) .menuButton svg {
+  filter: drop-shadow(0 1px 3px rgba(43, 48, 48, 0.65));
+}
+
+.headerBooking,
+.mobileBooking {
+  border: 0;
+  background: #202b29;
+  color: #f6efe3;
+  font-family: Marcellus, Georgia, serif;
+  font-size: 18px;
+}
+
+.headerBooking {
+  margin-left: auto;
+  padding: 12px 24px;
+  transition:
+    background-color 500ms,
+    color 500ms;
+}
+
+.headerBooking:hover,
+.mobileBooking:hover {
+  background: #384b47;
+}
+
+.scrolled .headerBooking {
+  background: #e9dfcf;
+  color: #202b29;
+}
+
+.scrolled .headerBooking:hover {
+  background: #e5d9c7;
+}
+
+.mobileBooking {
+  display: none;
+}
+
+.bookingNotice {
+  position: fixed;
+  z-index: 11;
+  top: 120px;
+  right: 5.5%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 20px;
+  background: #202b29;
+  color: #f6efe3;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+.bookingNotice p {
+  margin: 0;
+}
+
+.bookingNotice button {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.menuButton {
+  transition: color 500ms;
+}
+
+.menu {
+  --menu-transition: 750ms;
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: clamp(24px, 5vw, 80px);
+  padding: clamp(150px, 29vh, 270px) 5.5% 48px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    linear-gradient(#17232159, #17232159),
+    #202b29 url('/images/menu-winter-coast.webp') center / cover no-repeat;
+  color: #f6efe3;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--menu-transition) ease,
+    visibility 0s linear var(--menu-transition);
+}
+
+.menuOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    --menu-transition: 0ms;
+  }
+}
+
+.menu a {
+  border-block-start: 1px solid rgba(246, 239, 227, 0.35);
+  padding-block: 18px;
+  font-size: clamp(24px, 3vw, 42px);
+  word-break: keep-all;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.footer {
+  padding: 90px 5.5% 48px;
+  background: #1d2e2b;
+  color: #f6efe3;
+  font-size: 13px;
+  font-weight: 200;
+}
+
+.footerInner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 40px;
+}
+
+.footerBrand p {
+  margin: 20px 0 0;
+}
+
+.footerBrand .wordmark {
+  font-size: 20px;
+  font-weight: 300;
+}
+
+.footerColumn h2 {
+  margin: 0 0 24px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.footerColumn p {
+  margin: 0;
+  line-height: 1.9;
+}
+
+.footerColumn .footerNote {
+  margin-top: 20px;
+}
+
+.footerColumn a {
+  display: block;
+  width: fit-content;
+  margin-top: 14px;
+}
+
+.footerColumn a:first-of-type {
+  margin-top: 0;
+}
+
+.githubLink svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+  transition:
+    transform 250ms ease,
+    opacity 250ms ease;
+}
+
+.githubLink:hover svg,
+.githubLink:focus-visible svg {
+  opacity: 0.75;
+  transform: translateY(-3px);
+}
+
+.sourceLink {
+  position: relative;
+  text-decoration: none;
+}
+
+.sourceLink::after {
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.sourceLink:hover::after,
+.sourceLink:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .githubLink svg,
+  .sourceLink::after {
+    transition: none;
+  }
+  .githubLink:hover svg,
+  .githubLink:focus-visible svg {
+    transform: none;
+  }
+}
+
+.footerBottom {
+  margin-top: 100px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(246, 239, 227, 0.35);
+}
+
+.footerBottom p {
+  margin: 0;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+.footerMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 36px;
+  font-size: 12px;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 360px) {
+  .menuButton {
+    margin-inline-start: -8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .header,
+  .scrolled {
+    height: 56px;
+    padding: 0 24px;
+  }
+
+  .headerBooking {
+    display: none;
+  }
+
+  .mobileBooking {
+    display: block;
+    position: fixed;
+    z-index: 8;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 24px max(16px, env(safe-area-inset-bottom));
+    text-align: center;
+    transform: translateY(110%);
+    transition: transform 0.25s;
+  }
+
+  .mobileBooking.visible {
+    transform: translateY(0);
+  }
+
+  .bookingNotice {
+    top: auto;
+    right: 16px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    left: 16px;
+    justify-content: space-between;
+  }
+
+  .logo {
+    width: 245px;
+  }
+
+  .scrolled .logo {
+    width: 190px;
+  }
+
+  .menu {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 90px 24px 30px;
+    background-position: 57% center;
+  }
+
+  .footer {
+    padding: 65px 24px 100px;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 42px 24px;
+  }
+
+  .footerBrand {
+    grid-column: 1 / -1;
+  }
+
+  .footerGrid nav {
+    grid-column: 1 / -1;
+  }
+
+  .footerBottom {
+    margin-top: 65px;
+  }
+
+  .footerMeta {
+    flex-wrap: wrap;
+  }
+}
