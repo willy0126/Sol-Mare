@@ -21,7 +21,7 @@ SOL MARE는 프론트엔드 개발자 포트폴리오를 위해 기획한 가상
 - 현재 웹 앱은 Next.js(App Router), TypeScript, SCSS Modules로 구현한다.
 - PR에 대해 GitHub Actions로 lint, 타입 검사와 프로덕션 빌드를 실행한다.
 - 예약 API는 Next.js로 구현하고, 객실과 예약 데이터는 Supabase PostgreSQL에 저장할 계획이다.
-- Vercel 프로젝트에 GitHub 저장소를 연결했다. 개발·미리보기에는 Supabase 개발 프로젝트를 사용하도록 환경 변수를 설정했으며, 배포와 공개용 데이터베이스는 아직 검증하거나 구성하지 않았다.
+- Vercel 프로젝트에 GitHub 저장소를 연결하고 Production과 Preview 배포를 확인했다. 개발·미리보기에는 Supabase 개발 프로젝트를 사용하도록 환경 변수를 설정했으며, Preview에서 API 연결을 확인했다. 공개용 데이터베이스는 아직 구성하지 않았다.
 
 ## 로컬 개발
 
