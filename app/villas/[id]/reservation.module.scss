@@ -1,0 +1,109 @@
+.reservation {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  gap: 6%;
+  padding: clamp(64px, 7vw, 120px) var(--gutter);
+  color: var(--ink);
+  background: #ebe6da;
+  scroll-margin-top: 60px;
+  outline-offset: -4px;
+}
+
+.reservation p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.reservation .price {
+  margin-block: 32px 4px;
+  color: inherit;
+  font-size: 16px;
+}
+
+.price span {
+  margin-left: 12px;
+  font-size: clamp(23px, 2vw, 36px);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.65fr;
+  gap: 20px;
+}
+
+.fields label {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.fields input,
+.fields select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--muted);
+  padding: 0;
+  font:
+    16px var(--font-noto-serif),
+    serif;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.reservation button {
+  width: 100%;
+  padding: 18px;
+  margin-block: 32px 16px;
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  transition: background 500ms;
+}
+
+.reservation button:hover {
+  background: #384b47;
+}
+
+.result p {
+  color: var(--ink);
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 1060px) {
+  .reservation {
+    grid-template-columns: 100%;
+    gap: 38px;
+  }
+  .reservation .price {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .fields label:last-child {
+    grid-column: 1 / -1;
+  }
+  .reservation p {
+    font-size: 13px;
+  }
+  .result p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 405px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

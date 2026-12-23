@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import styles from './villas-preview.module.scss';
 
 export default function VillasPreview() {
@@ -19,9 +20,9 @@ export default function VillasPreview() {
           <p>
             독립된 빌라에서 고요히 쉬고, <br></br> 공용 공간에서 함께하는 여유를 나눕니다.
           </p>
-          <a className={styles.villasLink} href="/villas">
+          <Link className={styles.villasLink} href="/villas">
             빌라 둘러보기 <span aria-hidden="true">→</span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

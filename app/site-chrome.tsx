@@ -7,14 +7,26 @@ import styles from './site-chrome.module.scss';
 export default function SiteChrome({
   children,
   lightHeader = false,
+  reservationId,
 }: {
   children: ReactNode;
   lightHeader?: boolean;
+  reservationId?: string;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [bookingNoticeOpen, setBookingNoticeOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  function openBooking() {
+    if (reservationId) {
+      const reservation = document.getElementById(reservationId);
+      reservation?.focus({ preventScroll: true });
+      reservation?.scrollIntoView({ block: 'start' });
+    } else {
+      setBookingNoticeOpen(true);
+    }
+  }
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 32);
@@ -102,7 +114,7 @@ export default function SiteChrome({
           className={styles.headerBooking}
           lang="en"
           inert={menuOpen}
-          onClick={() => setBookingNoticeOpen(true)}
+          onClick={openBooking}
         >
           Book
         </button>
@@ -236,7 +248,7 @@ export default function SiteChrome({
         tabIndex={scrolled ? 0 : -1}
         aria-hidden={!scrolled}
         inert={menuOpen}
-        onClick={() => setBookingNoticeOpen(true)}
+        onClick={openBooking}
       >
         Book
       </button>
