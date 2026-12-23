@@ -1,6 +1,7 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import type { Villa } from './villas';
+import { formatWon, type Villa } from './villas';
 import styles from './villas.module.scss';
 
 type VillaDialogProps = {
@@ -47,7 +48,7 @@ export default function VillaDialog({ activeVilla, onClose }: VillaDialogProps) 
               src={activeVilla.image}
               alt={activeVilla.imageAlt}
               fill
-              sizes="(max-width: 767px) 100vw, 55vw"
+              sizes="(max-width: 767px) 100vw, (min-width: 1100px) 1000px, 100vw"
             />
           </div>
           <div className={styles.dialogCopy}>
@@ -63,6 +64,23 @@ export default function VillaDialog({ activeVilla, onClose }: VillaDialogProps) 
                 <li key={highlight}>{highlight}</li>
               ))}
             </ul>
+            <p className={styles.dialogFacts}>
+              최대 {activeVilla.maxGuests}인 · {activeVilla.area}㎡ · 1박{' '}
+              {formatWon(activeVilla.nightlyRate)}
+            </p>
+            <Link
+              className={styles.discover}
+              href={`/villas/${activeVilla.id}`}
+              lang="en"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Discover More (opens in a new tab)"
+            >
+              Discover More
+              <svg viewBox="0 0 36 16" aria-hidden="true">
+                <path d="M0 8h34m-7-7 7 7-7 7" />
+              </svg>
+            </Link>
           </div>
         </article>
       )}

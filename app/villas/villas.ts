@@ -2,9 +2,17 @@ export const villas = [
   {
     id: 'essential',
     image: '/images/villa-essential-v2.webp',
-    imageAlt: '올리브 정원 속 작은 Essential 빌라와 테라스 시안',
+    imageAlt: '올리브 정원 속 작은 Essential 빌라와 테라스',
     name: 'Essential',
     feature: 'Garden Terrace Villa',
+    units: 2,
+    minGuests: 1,
+    maxGuests: 2,
+    area: 40,
+    bedrooms: 1,
+    bathrooms: 1,
+    kingBeds: 1,
+    nightlyRate: 560_000,
     x: 60,
     y: 19,
     path: 'M929 152 L963 117 L1047 119 L1062 174 L1054 231 L987 241 L937 219 Z',
@@ -14,9 +22,17 @@ export const villas = [
   {
     id: 'suite',
     image: '/images/villa-suite-v2.webp',
-    imageAlt: '전용 수영장과 테라스가 보이는 Suite 빌라 사선 시안',
+    imageAlt: '전용 수영장과 테라스가 보이는 Suite 빌라',
     name: 'Suite',
     feature: 'Private Pool Villa',
+    units: 2,
+    minGuests: 1,
+    maxGuests: 2,
+    area: 75,
+    bedrooms: 1,
+    bathrooms: 1,
+    kingBeds: 1,
+    nightlyRate: 1_040_000,
     x: 88,
     y: 75,
     path: 'M1354 705 L1404 671 L1451 637 L1522 641 L1578 662 L1567 742 L1516 786 L1400 796 L1351 756 Z',
@@ -26,9 +42,17 @@ export const villas = [
   {
     id: 'signature',
     image: '/images/villa-signature-v3.webp',
-    imageAlt: '바다에서 해안가의 넓은 Signature 빌라를 바라보는 시안',
+    imageAlt: '바다에서 바라본 해안가의 넓은 Signature 빌라',
     name: 'Signature',
     feature: 'Panoramic Ocean View Villa',
+    units: 1,
+    minGuests: 2,
+    maxGuests: 4,
+    area: 115,
+    bedrooms: 2,
+    bathrooms: 2,
+    kingBeds: 2,
+    nightlyRate: 1_760_000,
     x: 36,
     y: 21,
     path: 'M510 178 L557 121 L630 145 L698 183 L688 258 L624 282 L535 251 Z',
@@ -39,3 +63,7 @@ export const villas = [
 
 export type Villa = (typeof villas)[number];
 export type VillaId = Villa['id'];
+
+export function formatWon(amount: number) {
+  return `${amount.toLocaleString('ko-KR')}원`;
+}

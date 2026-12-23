@@ -257,6 +257,7 @@
 
 .dialogCopy h2 {
   margin: 0;
+  font-family: Marcellus, var(--font-noto-serif), serif;
   font-size: clamp(38px, 4vw, 56px);
   font-weight: 400;
 }
@@ -427,6 +428,64 @@
   margin: auto;
   fill: none;
   stroke-linecap: round;
+}
+
+.dialogFacts {
+  margin: 12px 0 0;
+  line-height: 1.7;
+  font-size: 14px;
+  word-break: keep-all;
+}
+
+.discover {
+  display: inline-flex;
+  gap: 24px;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 22px;
+  padding-right: 6px;
+  border-bottom: 1px solid;
+  font-family: Marcellus, var(--font-noto-serif), serif;
+  font-size: 18px;
+}
+
+.discover svg {
+  width: 36px;
+  fill: none;
+  stroke: currentColor;
+  transition: transform 500ms;
+}
+
+.discover:is(:hover, :focus-visible) svg {
+  transform: translateX(6px);
+}
+
+@media (min-width: 768px) {
+  .signatureDialog .dialogCopy {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 18px;
+  }
+
+  .signatureDialog .dialogCopy > :not(.discover) {
+    grid-column: 1;
+  }
+
+  .signatureDialog .discover {
+    grid-area: 1 / 2 / 6 / 3;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .dialogImage {
+    min-height: clamp(150px, 28svh, 240px);
+  }
+
+  .dialogFacts {
+    font-size: 13px;
+  }
 }
 
 .closeOutline {
