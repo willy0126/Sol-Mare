@@ -11,7 +11,9 @@ export async function GET() {
     const { error } = await createSupabaseClient()
       .from('__preview_connection_check__')
       .select('*');
-    return new Response(null, { status: error?.code === 'PGRST205' ? 204 : 503 });
+    return error?.code === 'PGRST205'
+      ? new Response('connected', { status: 200 })
+      : new Response('unavailable', { status: 503 });
   } catch {
     return new Response(null, { status: 503 });
   }
