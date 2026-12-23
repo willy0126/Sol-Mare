@@ -21,7 +21,7 @@ SOL MARE는 프론트엔드 개발자 포트폴리오를 위해 기획한 가상
 - 현재 웹 앱은 Next.js(App Router), TypeScript, SCSS Modules로 구현한다.
 - PR에 대해 GitHub Actions로 lint, 타입 검사와 프로덕션 빌드를 실행한다.
 - 예약 API는 Next.js로 구현하고, 객실과 예약 데이터는 Supabase PostgreSQL에 저장할 계획이다.
-- 웹 앱은 Vercel에 배포할 계획이다. 배포 상태와 공개 URL은 이 문서에서 확인하지 않았다. 검증용 미리보기와 공개 사이트의 데이터베이스 분리 계획은 [프로젝트 로드맵](docs/ROADMAP.md)에서 확인한다.
+- Vercel 프로젝트에 GitHub 저장소를 연결했다. 개발·미리보기에는 Supabase 개발 프로젝트를 사용하도록 환경 변수를 설정했으며, 배포와 공개용 데이터베이스는 아직 검증하거나 구성하지 않았다.
 
 ## 로컬 개발
 
@@ -33,6 +33,8 @@ pnpm dev
 ```
 
 개발 서버의 기본 주소는 `http://localhost:3000`이다. `pnpm lint`, `pnpm typecheck`, `pnpm build`로 변경을 검증한다.
+
+Supabase 연결이 필요한 개발 작업은 `.env.example`을 `.env.local`로 복사하고 개발용 프로젝트 URL과 publishable key를 설정한다. `.env.local`은 Git에 포함하지 않는다. `app/lib/supabase.ts`에서 연결 클라이언트를 만들 수 있다. 공개용 환경에는 별도의 DB 설정과 접근 권한 검토가 필요하다.
 
 ## 트러블슈팅
 
