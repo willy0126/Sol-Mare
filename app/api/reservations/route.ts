@@ -1,4 +1,3 @@
-import { villas } from '../../villas/villas';
 import { createSupabaseClient } from '../../lib/supabase';
 
 function validDate(value: unknown) {
@@ -15,7 +14,8 @@ function failure(error: string, status: number) {
 }
 
 export async function POST(request: Request) {
-  const rpc = process.env.VERCEL_ENV === 'preview' ? 'sol_mare_booking_preview' : 'sol_mare_booking';
+  const rpc =
+    process.env.VERCEL_ENV === 'preview' ? 'sol_mare_booking_preview' : 'sol_mare_booking';
   const token = process.env.BOOKING_RPC_TOKEN;
   if (!token) return failure('offline', 503);
   if (!request.headers.get('content-type')?.startsWith('application/json')) {
@@ -56,43 +56,25 @@ export async function POST(request: Request) {
 
   try {
     const client = createSupabaseClient();
-    const villa = submit && villas.find((v) => unit.startsWith(v.id + '-'));
-    const candidates = [unit];
-    if (villa) {
-      for (let i = 1; i <= villa.units; i++) {
-        const id = villa.id + '-' + i;
-        if (id !== unit) candidates.push(id);
-      }
-    }
-    // A competing booking may have taken the first unit. Reuse the submission
-    // key so a retry can also recover a reservation saved on another unit.
-    let conflict = 'unavailable';
-    for (const candidate of candidates) {
-      const { data, error } = await client.rpc(rpc, {
-        token,
-        submit,
-        details: {
-          arrival,
-          departure,
-          adults,
-          children,
-          unit: candidate,
-          requestId,
-          name,
-          email,
-          total,
-        },
-      });
-      if (error || !data) return failure('offline', 503);
-      if (data.error === 'request_changed') {
-        conflict = data.error;
-        continue;
-      }
-      if (data.error === 'unavailable') continue;
-      if (data.error) return failure(data.error, data.error === 'invalid' ? 400 : 409);
-      return Response.json(data);
-    }
-    return failure(conflict, 409);
+    const { data, error } = await client.rpc(rpc, {
+      token,
+      submit,
+      details: {
+        arrival,
+        departure,
+        adults,
+        children,
+        unit,
+        requestId,
+        name,
+        email,
+        total,
+        allocate: submit,
+      },
+    });
+    if (error || !data) return failure('offline', 503);
+    if (data.error) return failure(data.error, data.error === 'invalid' ? 400 : 409);
+    return Response.json(data);
   } catch {
     return failure('offline', 503);
   }
