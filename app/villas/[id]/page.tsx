@@ -61,7 +61,7 @@ export default async function VillaPage({ params }: PageProps<'/villas/[id]'>) {
   ];
 
   return (
-    <SiteChrome lightHeader reservationId="reservation">
+    <SiteChrome lightHeader bookingHref={`/book?villa=${villa.id}`}>
       <main id="top" className={styles.page}>
         <header className={styles.hero}>
           <Image
@@ -184,7 +184,7 @@ export default async function VillaPage({ params }: PageProps<'/villas/[id]'>) {
                 </h3>
                 <p>
                   {details[other.id].view} · {other.minGuests}~{other.maxGuests}인 · 1박{' '}
-                  {formatWon(other.nightlyRate)}
+                  {formatWon(other.nightlyRate)} (VAT 포함)
                 </p>
               </Link>
             ))}

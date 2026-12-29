@@ -4,23 +4,23 @@
 
 SOL MARE는 프론트엔드 개발자 포트폴리오를 위해 기획한 가상의 프리미엄 휴양지 웹사이트다. 지중해 연안의 프라이빗 리트리트를 배경으로, 자연의 흐름 속에서 되찾는 나만의 시간을 이미지와 에디토리얼 레이아웃, 절제된 인터랙션으로 전달한다.
 
-현재 홈, 빌라 소개와 세 빌라의 상세 페이지를 구현했다. 상세 페이지에서는 예시 예약 내역으로 숙박비와 예약 가능 여부를 확인할 수 있다. 실제 예약 저장과 데이터베이스 연동은 후속 작업이다.
+홈과 빌라 소개·상세 페이지에서 체험 예약으로 이어진다. 예약은 Supabase 개발 DB에 저장하며 실제 숙박이나 결제는 발생하지 않는다.
 
 ## 현재 구현 상태
 
 - 홈(`/`)에서 이미지 캐러셀, 브랜드 소개, 경험과 시간대 선택, 빌라 소개 페이지 진입을 제공한다.
 - 빌라 소개(`/villas`)에서 항공 사진의 빌라를 선택하면 주요 특징, 면적, 최대 인원과 1박 요금을 확인할 수 있다. Discover More로 해당 상세 페이지에 진입한다.
 - 빌라 상세(`/villas/essential`, `/villas/suite`, `/villas/signature`)에서 사진을 넘기거나 확대하고, 편의시설과 이용 정책을 살펴볼 수 있다.
-- 상세 페이지에서 Book을 누르면 날짜와 인원을 선택하는 예약 시연 영역으로 이동한다. 홈과 빌라 소개 페이지의 Book은 준비 안내를 표시한다.
+- Book에서 예약 페이지(`/book`)로 이동한다. 일정과 인원, 빌라 유형, 예약자 정보, 최종 확인 순으로 진행한다. 상세 페이지에서 진입하면 해당 유형을 먼저 보여준다.
 - 홈 섹션과 공통 레이아웃, 빌라 인터랙션을 컴포넌트별로 구성했다.
 
-예약의 첫 버전 목표는 가용성 조회, 예약 저장과 이후 조회에 반영, 같은 재고의 중복 예약 방지다. 시연에서는 [빌라 상세 정보 기획안](docs/VILLA_DETAILS.md)의 운영 규모와 요금을 적용했다. 실제 운영 정책과 변경·취소·결제 범위는 아직 정하지 않았다.
+체험 예약에는 예시 이름과 이메일을 사용한다. 예약 조회용 이메일 인증과 취소는 후속 작업이다.
 
 ## 기술 스택과 배포
 
 - 현재 웹 앱은 Next.js(App Router), TypeScript, SCSS Modules로 구현한다.
 - PR에 대해 GitHub Actions로 lint, 타입 검사와 프로덕션 빌드를 실행한다.
-- 예약 API는 Next.js로 구현하고, 객실과 예약 데이터는 Supabase PostgreSQL에 저장할 계획이다.
+- Next.js 예약 API에서 Supabase PostgreSQL 함수를 호출해 가용성을 조회하고 예약을 확정한다.
 - Vercel 프로젝트에 GitHub 저장소를 연결하고 Production과 Preview 배포를 확인했다. 개발·미리보기에는 Supabase 개발 프로젝트를 사용하도록 환경 변수를 설정했으며, Preview에서 API 연결을 확인했다. 공개용 데이터베이스는 아직 구성하지 않았다.
 
 ## 로컬 개발
@@ -34,7 +34,7 @@ pnpm dev
 
 개발 서버의 기본 주소는 `http://localhost:3000`이다. `pnpm lint`, `pnpm typecheck`, `pnpm build`로 변경을 검증한다.
 
-Supabase 연결이 필요한 개발 작업은 `.env.example`을 `.env.local`로 복사하고 개발용 프로젝트 URL과 publishable key를 설정한다. `.env.local`은 Git에 포함하지 않는다. `app/lib/supabase.ts`에서 연결 클라이언트를 만들 수 있다. 공개용 환경에는 별도의 DB 설정과 접근 권한 검토가 필요하다.
+Supabase 연결이 필요한 개발 작업은 `.env.example`을 `.env.local`로 복사하고 개발용 프로젝트 URL과 publishable key를 설정한다. `.env.local`은 Git에 포함하지 않는다. `app/lib/supabase.ts`에서 연결 클라이언트를 만들 수 있다. 예약 API에는 서버 전용 `BOOKING_RPC_TOKEN`도 필요하다. [예약 개발 환경 설정](docs/RESERVATION.md#개발-환경)에서 등록 방법을 확인한다. 공개용 환경에는 별도의 DB 설정과 접근 권한 검토가 필요하다.
 
 ## 트러블슈팅
 
@@ -66,4 +66,5 @@ Supabase 연결이 필요한 개발 작업은 `.env.example`을 `.env.local`로 
 - [Alpen Tesitin 레퍼런스 분석](docs/REFERENCE.md)
 - [사이트 구조와 탐색 흐름 초안](docs/SITEMAP.md)
 - [빌라 상세 정보 기획안](docs/VILLA_DETAILS.md)
+- [예약 시스템 기획안](docs/RESERVATION.md)
 - [프로젝트 로드맵](docs/ROADMAP.md)

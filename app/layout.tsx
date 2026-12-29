@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ko" className={notoSerif.variable}>
+    <html lang="ko" data-scroll-behavior="smooth" className={notoSerif.variable}>
       <body>{children}</body>
     </html>
   );

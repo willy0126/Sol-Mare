@@ -131,33 +131,6 @@
   display: none;
 }
 
-.bookingNotice {
-  position: fixed;
-  z-index: 11;
-  top: 120px;
-  right: 5.5%;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 16px 20px;
-  background: #202b29;
-  color: #f6efe3;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
-}
-
-.bookingNotice p {
-  margin: 0;
-}
-
-.bookingNotice button {
-  padding: 4px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .menuButton {
   transition: color 500ms;
 }
@@ -394,13 +367,6 @@
     transform: translateY(0);
   }
 
-  .bookingNotice {
-    top: auto;
-    right: 16px;
-    bottom: calc(72px + env(safe-area-inset-bottom));
-    left: 16px;
-    justify-content: space-between;
-  }
 
   .logo {
     width: 245px;
