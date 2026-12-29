@@ -7,26 +7,15 @@ import styles from './site-chrome.module.scss';
 export default function SiteChrome({
   children,
   lightHeader = false,
-  reservationId,
+  bookingHref = '/book',
 }: {
   children: ReactNode;
   lightHeader?: boolean;
-  reservationId?: string;
+  bookingHref?: string | null;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [bookingNoticeOpen, setBookingNoticeOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  function openBooking() {
-    if (reservationId) {
-      const reservation = document.getElementById(reservationId);
-      reservation?.focus({ preventScroll: true });
-      reservation?.scrollIntoView({ block: 'start' });
-    } else {
-      setBookingNoticeOpen(true);
-    }
-  }
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 32);
@@ -109,15 +98,11 @@ export default function SiteChrome({
             </text>
           </svg>
         </Link>
-        <button
-          type="button"
-          className={styles.headerBooking}
-          lang="en"
-          inert={menuOpen}
-          onClick={openBooking}
-        >
-          Book
-        </button>
+        {bookingHref && (
+          <Link className={styles.headerBooking} lang="en" inert={menuOpen} href={bookingHref}>
+            Book
+          </Link>
+        )}
       </header>
       <nav
         id="site-menu"
@@ -130,6 +115,13 @@ export default function SiteChrome({
             <Link className={styles.menuHeading} href="/villas" onClick={() => setMenuOpen(false)}>
               Villas
             </Link>
+            <ul className={styles.menuItems}>
+              <li>
+                <Link href="/book" onClick={() => setMenuOpen(false)}>
+                  Book
+                </Link>
+              </li>
+            </ul>
           </div>
           <div className={styles.menuGroup} lang="en">
             <Link
@@ -147,7 +139,11 @@ export default function SiteChrome({
             </ul>
           </div>
           <div className={styles.menuGroup} lang="en">
-            <Link className={styles.menuHeading} href="/#experiences" onClick={() => setMenuOpen(false)}>
+            <Link
+              className={styles.menuHeading}
+              href="/#experiences"
+              onClick={() => setMenuOpen(false)}
+            >
               Experiences
             </Link>
             <ul className={styles.menuItems}>
@@ -241,24 +237,17 @@ export default function SiteChrome({
           </div>
         </div>
       </footer>
-      <button
-        type="button"
-        className={`${styles.mobileBooking} ${scrolled ? styles.visible : ''}`}
-        lang="en"
-        tabIndex={scrolled ? 0 : -1}
-        aria-hidden={!scrolled}
-        inert={menuOpen}
-        onClick={openBooking}
-      >
-        Book
-      </button>
-      {bookingNoticeOpen && (
-        <div className={styles.bookingNotice} role="status">
-          <p>예약 서비스는 준비 중입니다.</p>
-          <button type="button" onClick={() => setBookingNoticeOpen(false)} aria-label="예약 안내 닫기">
-            닫기
-          </button>
-        </div>
+      {bookingHref && (
+        <Link
+          className={`${styles.mobileBooking} ${scrolled ? styles.visible : ''}`}
+          lang="en"
+          tabIndex={scrolled ? 0 : -1}
+          aria-hidden={!scrolled}
+          inert={menuOpen}
+          href={bookingHref}
+        >
+          Book
+        </Link>
       )}
     </>
   );

@@ -46,7 +46,7 @@ export const villas = [
     name: 'Signature',
     feature: 'Panoramic Ocean View Villa',
     units: 1,
-    minGuests: 2,
+    minGuests: 1,
     maxGuests: 4,
     area: 115,
     bedrooms: 2,

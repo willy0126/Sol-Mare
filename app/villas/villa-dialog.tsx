@@ -66,7 +66,7 @@ export default function VillaDialog({ activeVilla, onClose }: VillaDialogProps) 
             </ul>
             <p className={styles.dialogFacts}>
               최대 {activeVilla.maxGuests}인 · {activeVilla.area}㎡ · 1박{' '}
-              {formatWon(activeVilla.nightlyRate)}
+              {formatWon(activeVilla.nightlyRate)} (VAT 포함)
             </p>
             <Link
               className={styles.discover}
