@@ -131,6 +131,15 @@
 
 ## 개발 환경
 
+로컬과 Vercel Preview는 같은 Supabase 개발 프로젝트를 쓰며 예약 데이터는 분리한다.
+
+| 환경 | 예약 테이블 | RPC |
+| --- | --- | --- |
+| 로컬 | `booking.reservations` | `sol_mare_booking` |
+| Vercel Preview | `booking_preview.reservations` | `sol_mare_booking_preview` |
+
+서버는 Vercel 시스템 변수 `VERCEL_ENV=preview`로 Preview를 구분한다. Preview 브랜치들은 같은 테스트 재고를 공유한다. 초기화 시 동과 단가만 복사하며 이후 요금과 RPC 변경은 두 스키마에 각각 적용한다. Preview 전용 `BOOKING_RPC_TOKEN`은 Vercel의 Preview에만 등록하고 아래 SQL의 테이블은 `booking_preview.api_keys`로 바꾼다. 로컬 토큰과 공유하지 않는다.
+
 1. Supabase 개발 프로젝트에 [마이그레이션](../supabase/migrations)을 시간순으로 적용한다. 기존 개발 DB에는 이미 적용했다.
 2. 프로젝트 URL과 publishable key를 설정하고, 임의의 32바이트를 16진수로 표현한 서버 전용 토큰을 `BOOKING_RPC_TOKEN`에 저장한다. 토큰은 브라우저에 노출하지 않는다.
 3. 토큰 문자열의 UTF-8 바이트를 SHA-256으로 해시한 뒤 그 결과만 관리자 권한으로 등록한다. 아래의 자리표시자는 64자리 16진수 해시로 교체한다.

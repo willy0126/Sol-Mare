@@ -15,6 +15,7 @@ function failure(error: string, status: number) {
 }
 
 export async function POST(request: Request) {
+  const rpc = process.env.VERCEL_ENV === 'preview' ? 'sol_mare_booking_preview' : 'sol_mare_booking';
   const token = process.env.BOOKING_RPC_TOKEN;
   if (!token) return failure('offline', 503);
   if (!request.headers.get('content-type')?.startsWith('application/json')) {
@@ -67,7 +68,7 @@ export async function POST(request: Request) {
     // key so a retry can also recover a reservation saved on another unit.
     let conflict = 'unavailable';
     for (const candidate of candidates) {
-      const { data, error } = await client.rpc('sol_mare_booking', {
+      const { data, error } = await client.rpc(rpc, {
         token,
         submit,
         details: {
