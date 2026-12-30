@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { isValidEmail } from '../lib/email';
 import { formatWon, villas, type Villa } from '../villas/villas';
 import Calendar from './calendar';
 import { bookingWindow, dateLabel, day } from './dates';
@@ -69,6 +70,9 @@ export default function Booking({
   const [confirmed, setConfirmed] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [errors, setErrors] = useState({ name: '', email: '' });
+  const nameInput = useRef<HTMLInputElement>(null);
+  const emailInput = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const submission = useRef('');
   const nights = departure ? (Date.parse(departure) - Date.parse(arrival)) / day : 0;
@@ -108,8 +112,15 @@ export default function Booking({
     event.preventDefault();
     if (busy) return;
     if (step === 2) {
-      if (!name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-        setMessage('이름과 이메일 주소를 확인해 주세요.');
+      const nameError = name.trim() ? '' : '예약자 이름을 입력해 주세요.';
+      const emailError = !email.trim()
+        ? '이메일 주소를 입력해 주세요.'
+        : isValidEmail(email) && !emailInput.current?.validity.typeMismatch
+          ? ''
+          : '이메일 주소를 올바르게 입력해 주세요.';
+      setErrors({ name: nameError, email: emailError });
+      if (nameError || emailError) {
+        requestAnimationFrame(() => (nameError ? nameInput : emailInput).current?.focus());
         return;
       }
       submission.current = crypto.randomUUID();
@@ -141,6 +152,15 @@ export default function Booking({
         }),
         signal: AbortSignal.timeout(15000),
       });
+      if (response.status === 429) {
+        setMessage(
+          reserve
+            ? '예약 요청이 너무 많습니다. 잠시 후 같은 예약을 다시 시도해 주세요.'
+            : '예약 조회 요청이 너무 많습니다. 잠시 후 다시 조회해 주세요.',
+        );
+        if (!reserve) heading.current?.scrollIntoView({ block: 'start' });
+        return;
+      }
       const result: Result = await response.json();
       if (result.error === 'unavailable' || result.error === 'price_changed') {
         setUnit(undefined);
@@ -218,7 +238,7 @@ export default function Booking({
             ))}
           </ol>
         )}
-        <form onSubmit={submit}>
+        <form noValidate onSubmit={submit}>
           {message && step === 0 && (
             <p role="alert" className={s.error}>
               {message}
@@ -366,28 +386,50 @@ export default function Booking({
                       <label>
                         예약자 이름
                         <input
+                          ref={nameInput}
                           required
+                          aria-invalid={!!errors.name}
+                          aria-describedby={errors.name ? 'name-error' : undefined}
                           autoComplete="off"
                           maxLength={80}
                           value={name}
-                          onChange={(e) => setName(e.target.value)}
+                          onChange={(e) => {
+                            setName(e.target.value);
+                            if (errors.name) setErrors((current) => ({ ...current, name: '' }));
+                          }}
                           placeholder="예시 이름"
                         />
                       </label>
+                      {errors.name && (
+                        <span id="name-error" className={s.fieldError}>
+                          {errors.name}
+                        </span>
+                      )}
                       <label>
                         이메일
                         <input
+                          ref={emailInput}
                           type="email"
                           required
+                          aria-invalid={!!errors.email}
+                          aria-describedby={errors.email ? 'email-error' : undefined}
                           autoComplete="off"
                           maxLength={254}
                           value={email}
-                          onChange={(e) => setEmail(e.target.value)}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            if (errors.email) setErrors((current) => ({ ...current, email: '' }));
+                          }}
                           placeholder="guest@example.com"
                         />
                       </label>
+                      {errors.email && (
+                        <span id="email-error" className={s.fieldError}>
+                          {errors.email}
+                        </span>
+                      )}
                       <p>
-                        체험 예약 정보가 저장됩니다. 실제 개인정보 대신 예시 이름과 이메일을 입력해
+                        실제 개인정보 대신 예시 이름과 이메일을 입력해
                         주세요.
                       </p>
                     </>
@@ -402,7 +444,7 @@ export default function Booking({
                       <p>이메일　{email}</p>
                     </>
                   )}
-                  <p>포트폴리오 체험용으로 실제 숙박 예약이나 결제가 발생하지 않습니다.</p>
+                  <p>실제 숙박 예약이나 결제가 발생하지 않습니다.</p>
                   {confirmed ? (
                     <Link href="/villas" className={s.action}>
                       빌라 둘러보기 →
