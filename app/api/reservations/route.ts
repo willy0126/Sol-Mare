@@ -1,3 +1,4 @@
+import { isValidEmail } from '../../lib/email';
 import { createSupabaseClient } from '../../lib/supabase';
 
 function validDate(value: unknown) {
@@ -49,8 +50,7 @@ export async function POST(request: Request) {
       total > 100000000 ||
       !name ||
       name.length > 80 ||
-      email.length > 254 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      !isValidEmail(email))
   )
     return failure('invalid', 400);
 
