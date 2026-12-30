@@ -33,6 +33,98 @@ k6를 사용해 Preview에서 각 규모별로 3회씩 동시 예약을 실행�
 
 [동시성 제어 설계와 테스트 결과 자세히 보기](docs/RESERVATION_CONCURRENCY.md)
 
+<details>
+<summary>Preview 마감 안내 화면과 검증 결과</summary>
+
+Essential 2동을 두고 브라우저 세 세션에서 동시에 예약을 제출했다. 데스크톱과 모바일 화면 크기에서 각각 1회 실행해, 매회 2건이 확정되고 1건은 `409 unavailable`을 받았다.
+
+마감된 사용자는 날짜와 인원이 유지된 숙박 일정 단계로 돌아간다. 같은 일정으로 다시 조회하면 Essential은 예약 마감으로 표시되고, 여유가 있는 Suite를 선택할 수 있다.
+
+![마감 안내가 표시되고 선택한 숙박 날짜와 인원이 유지된 데스크톱 예약 화면](docs/evidence/preview-sold-out-desktop.png)
+
+Supabase의 `booking_preview`에는 회차마다 확정 2건이 저장됐다. 실패 요청으로 저장된 행은 0건이었고, 테스트 데이터를 정리한 뒤 기존 재고가 복구된 것을 확인했다.
+
+```json
+[
+  {
+    "view": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "arrival": "2027-01-06",
+    "departure": "2027-01-08",
+    "attemptCodes": [
+      200,
+      200,
+      409
+    ],
+    "submittedWithinMs": 1,
+    "error": "unavailable",
+    "notice": "선택한 빌라가 마감되었습니다. 다른 빌라나 일정을 확인해 주세요.",
+    "visibleOnReturn": true,
+    "headingFocused": true,
+    "retainedDateGuests": true,
+    "alternative": "Suite",
+    "retainedNameEmail": true,
+    "stored": [
+      {
+        "unit": "essential-1",
+        "status": "confirmed"
+      },
+      {
+        "unit": "essential-2",
+        "status": "confirmed"
+      }
+    ],
+    "failedRequestRows": 0,
+    "essentialBefore": 2,
+    "essentialAfter": 0,
+    "removed": 2,
+    "restored": true
+  },
+  {
+    "view": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "arrival": "2027-01-06",
+    "departure": "2027-01-08",
+    "attemptCodes": [
+      200,
+      200,
+      409
+    ],
+    "submittedWithinMs": 0,
+    "error": "unavailable",
+    "notice": "선택한 빌라가 마감되었습니다. 다른 빌라나 일정을 확인해 주세요.",
+    "visibleOnReturn": true,
+    "headingFocused": true,
+    "retainedDateGuests": true,
+    "alternative": "Suite",
+    "retainedNameEmail": true,
+    "stored": [
+      {
+        "unit": "essential-1",
+        "status": "confirmed"
+      },
+      {
+        "unit": "essential-2",
+        "status": "confirmed"
+      }
+    ],
+    "failedRequestRows": 0,
+    "essentialBefore": 2,
+    "essentialAfter": 0,
+    "removed": 2,
+    "restored": true
+  }
+]
+```
+
+</details>
+
 ### 사이트와 예약 흐름
 
 - **브랜드 경험** — 홈에서 이미지 캐러셀, 브랜드 소개, 경험과 시간대 선택을 제공한다.
